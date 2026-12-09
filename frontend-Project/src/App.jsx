@@ -8,7 +8,7 @@ import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Blogs from "./pages/Blogs.jsx";
-import SingleBlog from "./pages/singleBlog.jsx";
+import SingleBlog from "./pages/SingleBlog.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Footer from "./components/Footer.jsx";

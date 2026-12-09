@@ -1,5 +1,7 @@
 import BlogModel from "../models/BlogModel.js";
 import fs from "fs";
+import path from "path";
+
 
 export const allBlogs = async (req, res) => {
   try {
@@ -56,6 +58,7 @@ export const createBlog = async (req, res) => {
   }
 };
 
+
 export const deleteBlog = async (req, res) => {
   try {
     const { id } = req.params;
@@ -71,10 +74,15 @@ export const deleteBlog = async (req, res) => {
 
     // Delete image from uploads folder
     if (blog.image) {
+      // Remove uploads/ prefix and normalize Windows slashes
+      const imageName = path.basename(
+        blog.image.replace(/\\/g, "/")
+      );
+
       const imagePath = path.join(
         process.cwd(),
         "uploads",
-        blog.image
+        imageName
       );
 
       if (fs.existsSync(imagePath)) {
@@ -82,15 +90,18 @@ export const deleteBlog = async (req, res) => {
       }
     }
 
+    // Delete blog from database
     await BlogModel.findByIdAndDelete(id);
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Blog deleted successfully",
     });
 
   } catch (error) {
-    res.status(500).json({
+    console.error("Delete Blog Error:", error);
+
+    return res.status(500).json({
       success: false,
       message: "Error deleting blog",
       error: error.message,
